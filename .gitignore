@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Local Claude Code settings and preview configs
+.claude/
+# Personal spec with health notes: kept off the public repo
+SPEC.md

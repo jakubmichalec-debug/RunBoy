@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #17233b;
+  --color-chalk: #eceff2;
+  --color-panel: #ffffff;
+  --color-cobalt: #2447f5;
+  --color-cobalt-deep: #1a35c4;
+  --color-amber: #f5b301;
+  --color-alarm: #c8102e;
+  --color-muted: #566173;
+  --color-line: #d3d9e0;
+
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-chalk font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+/* Bottom sheet on <dialog>. */
+dialog.sheet {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  overscroll-behavior: contain;
+}
+dialog.sheet::backdrop {
+  background: rgb(23 35 59 / 0.5);
+}
+dialog.sheet[open] {
+  animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 40rem) {
+  dialog.sheet {
+    max-width: 36rem;
+    margin: auto auto 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open] {
+    animation: none;
+  }
+}
+
+/* Effort slider: a thick track and a thumb big enough for a thumb. */
+input.effort {
+  appearance: none;
+  height: 3rem;
+  background: transparent;
+}
+input.effort::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8fd19e, var(--color-amber) 60%, var(--color-alarm));
+}
+input.effort::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8fd19e, var(--color-amber) 60%, var(--color-alarm));
+}
+input.effort::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -1rem;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 999px;
+  border: 4px solid var(--color-panel);
+  background: var(--color-ink);
+  box-shadow: 0 1px 4px rgb(23 35 59 / 0.35);
+}
+input.effort::-moz-range-thumb {
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 999px;
+  border: 4px solid var(--color-panel);
+  background: var(--color-ink);
+}
+input.effort.is-unset::-webkit-slider-thumb {
+  background: var(--color-line);
+}
+input.effort.is-unset::-moz-range-thumb {
+  background: var(--color-line);
+}

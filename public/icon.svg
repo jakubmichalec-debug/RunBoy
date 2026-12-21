@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- RunBoy: two forward chevrons (pace) over an amber belt (the treadmill), on cobalt. -->
+  <rect width="512" height="512" fill="#2447f5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="146,132 236,222 146,312"/>
+    <polyline points="270,132 360,222 270,312"/>
+  </g>
+  <rect x="112" y="362" width="288" height="44" rx="22" fill="#f5b301"/>
+</svg>
